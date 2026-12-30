@@ -83,13 +83,13 @@ can download dependencies. Rerun it after updating the upstream Lean sources.
 
 ### Homotopy Type Theory
 
-The [HoTT submodule](books/homotopy-type-theory) contains the LaTeX sources,
-its own converter and a [sectioned mdBook](books/homotopy-type-theory/mdbook).
+The [HoTT submodule](source/homotopy-type-theory-source) contains the LaTeX sources,
+its own converter and a [sectioned mdBook](source/homotopy-type-theory-source/mdbook).
 It uses the Markdown backend. Run its own tests and manuscript checks with
 the following command.
 
 ```sh
-(cd books/homotopy-type-theory && make check-mdbook)
+(cd source/homotopy-type-theory-source && make check-mdbook)
 ```
 
 ## Source mapping
@@ -125,7 +125,8 @@ from the translated sources. Upstream toolchains and saved-state formats vary.
 
 ## Submodules
 
-The nine books are submodules.
+Eight book submodules live in `books/`. The [HoTT source repository](https://github.com/mdbook-collection/homotopy-type-theory-source)
+lives in `source/homotopy-type-theory-source/`.
 The three converter submodules are [sphinx2mdbook](https://github.com/mdbook-collection/sphinx2mdbook),
 [verso2mdbook](https://github.com/mdbook-collection/verso2mdbook) and
 [pdf2mdbook](https://github.com/mdbook-collection/pdf2mdbook).

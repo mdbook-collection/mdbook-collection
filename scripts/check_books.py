@@ -40,7 +40,7 @@ class Chapter(HTMLParser):
 def check(source, out):
     repo = ROOT / source["output"]
     book = repo / source.get("book_dir", ".")
-    hott = source["id"] == "homotopy-type-theory"
+    hott = source["id"] == "homotopy-type-theory-source"
     meta = source["id"] == "metaprogramming"
     src = book / ("md" if meta else "src")
     summary = (src / "SUMMARY.md").read_text(encoding="utf-8")

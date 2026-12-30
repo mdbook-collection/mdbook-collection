@@ -13,9 +13,9 @@
 [submodule "books/functional-programming-in-lean-zh"]
 	path = books/functional-programming-in-lean-zh
 	url = git@github.com:quarto-books/functional-programming-in-lean-zh.git
-[submodule "books/homotopy-type-theory"]
-	path = books/homotopy-type-theory
-	url = git@github.com:mdbook-collection/homotopy-type-theory.git
+[submodule "source/homotopy-type-theory-source"]
+	path = source/homotopy-type-theory-source
+	url = git@github.com:mdbook-collection/homotopy-type-theory-source.git
 [submodule "books/lean4-metaprogramming-book"]
 	path = books/lean4-metaprogramming-book
 	url = https://github.com/leanprover-community/lean4-metaprogramming-book.git
