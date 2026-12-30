@@ -1,10 +1,49 @@
 # mdBook collection
 
-The collection contains nine books and three converters. Seven books use
-the same source layout. Each has a `book.toml`, a `src/SUMMARY.md`, and one
-Markdown file per chapter directly under `src/`. Sections stay inside the
-chapter. Keep referenced images and attribution with each book. The
-metaprogramming book and Homotopy Type Theory use their own layouts.
+The collection contains nine books and three converters. Seven books follow
+the section layout below. Metaprogramming in Lean 4 and Homotopy Type Theory
+keep their upstream layouts.
+
+## Markdown layout
+
+Keep `book.toml`, `src/SUMMARY.md`, the Markdown pages, referenced assets
+and attribution in each book repository. Generate HTML in a temporary
+directory for checks. Keep source manuscripts and build output outside
+the converted books.
+
+| Source level | Default output with `--depth 2` |
+| --- | --- |
+| Part, when present | A group heading in `SUMMARY.md`. It adds no page or directory level. |
+| Chapter | `chapter/index.md` holds the introduction. A chapter with no sections stays in `chapter.md`. |
+| Section | `chapter/section.md` starts with its own `#` heading. |
+| Subsection | A `##` heading in the section file. |
+| Subsubsection | A `###` heading in the section file. |
+
+Use two spaces per nesting level in `SUMMARY.md`. The book title page
+is unnumbered. A parent without an introduction links to its children.
+For example, [Functional Programming in Lean](books/functional-programming-in-lean/src/SUMMARY.md)
+contains these entries.
+
+```markdown
+[Functional Programming in Lean](index.md)
+
+- [Getting to Know Lean](getting-to-know/index.md)
+  - [Evaluating Expressions](getting-to-know/evaluating.md)
+  - [Types](getting-to-know/getting-to-know-types.md)
+  - [Functions and Definitions](getting-to-know/functions-and-definitions.md)
+```
+
+All three converters accept `--depth`. Use `1` for a file per chapter,
+`2` for a file per section (the default), or `3` for a file per subsection.
+At depth 3, a section with children becomes `chapter/section/index.md`.
+The [Lean Language Reference](books/lean-reference-manual/src/SUMMARY.md)
+uses depth 3. Pass the `depth` value from [upstream.json](upstream.json)
+when regenerating it. Generate into a fresh directory when changing depth
+so obsolete paths cannot remain in the book.
+
+Keep heading IDs stable and make links and image paths relative to the
+page containing them. Retain fenced examples verbatim. A line starting
+with `#` inside a code block does not start a new page.
 
 ## Check and preview
 
@@ -17,11 +56,11 @@ git submodule update --init --recursive
 python3 scripts/check_books.py
 ```
 
-The checker compares the chapter files with the summary, builds every book
+The checker verifies the paths and nesting in the summary, builds every book
 in a temporary directory and verifies local links, anchors and images in
 the eight HTML books. It checks the HoTT Markdown output against its
-manuscript. Temporary output is removed after each check. Preview an individual book
-with a separate output directory.
+manuscript. Temporary output is removed after each check. Preview an
+individual book with a separate output directory.
 
 ```sh
 mdbook serve books/theorem-proving-in-lean4-zh --dest-dir "$(mktemp -d)"
@@ -77,7 +116,8 @@ and local corrections. The two Chinese Verso editions include examples restored
 from the translated sources. Upstream toolchains and saved-state formats vary.
 
 - For the Verso books, pass the directory containing the book's Lake project,
-  usually `book/`, or export from a cached state file.
+  usually `book/`, or export from a cached state file. Use `--depth 3` for
+  the reference manual.
 - For both Mathematics in Lean repositories, run `python3 scripts/mkall.py`
   in a fresh upstream checkout with Python's `regex` package installed. Convert
   the generated `source/` directory. For Chinese, add

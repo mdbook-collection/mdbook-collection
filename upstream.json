@@ -35,7 +35,8 @@
       "repo": "https://github.com/leanprover/reference-manual.git",
       "dir": "reference-manual",
       "converter": "converters/verso2mdbook",
-      "output": "books/lean-reference-manual"
+      "output": "books/lean-reference-manual",
+      "depth": 3
     },
     {
       "id": "metaprogramming",

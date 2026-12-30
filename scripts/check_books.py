@@ -63,13 +63,27 @@ def check(source, out):
     else:
         expected = set(chapters) | {src / "SUMMARY.md"}
         actual = set(src.rglob("*.md"))
-        if len(expected) != len(chapters) + 1 or any(p.parent != src for p in expected):
-            raise ValueError(f"Expected one file per chapter directly under {src}")
+        if len(expected) != len(chapters) + 1:
+            raise ValueError(f"Duplicate chapter in {book}")
+        parents = []
+        for indent, name in re.findall(r"(?m)^( *)- \[.*\]\(([^)]+\.md)\)", summary):
+            page = src / name
+            level = len(indent) // 2
+            if level >= source.get("depth", 2):
+                raise ValueError(f"Page exceeds configured split depth in {book}: {name}")
+            if len(indent) % 2 or level > len(parents) or ".." in Path(name).parts:
+                raise ValueError(f"Invalid summary entry in {book}: {name}")
+            folder = parents[level - 1].parent if level else src
+            if level and parents[level - 1].name != "index.md":
+                raise ValueError(f"Expected index.md for parent of {name}")
+            if (page.parent.parent if page.name == "index.md" else page.parent) != folder:
+                raise ValueError(f"Page path disagrees with summary depth in {book}: {name}")
+            parents[level:] = [page]
         if actual != expected:
             raise ValueError(f"Files and summary disagree in {book}: {actual ^ expected}")
         for chapter in chapters:
             if re.search(r"(?m)^\s*{{#include ", chapter.read_text(encoding="utf-8")):
-                raise ValueError(f"Split chapter in {chapter}")
+                raise ValueError(f"Unexpected include in {chapter}")
     # mdBook may create missing source files, so check first.
     for chapter in chapters:
         if not chapter.is_file():
@@ -96,7 +110,7 @@ def check(source, out):
             if not target.is_file() or (
                 parts.fragment and target in pages and unquote(parts.fragment) not in pages[target].ids
             ):
-                raise ValueError(f"Broken link in {path.name} → {url}")
+                raise ValueError(f"Broken link in {book.name}/{path.relative_to(out)} → {url}")
     return len(pages)
 
 
