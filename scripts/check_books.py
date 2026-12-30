@@ -38,9 +38,8 @@ class Chapter(HTMLParser):
 
 
 def check(source, out):
-    repo = ROOT / source["output"]
-    book = repo / source.get("book_dir", ".")
-    hott = source["id"] == "homotopy-type-theory-source"
+    book = ROOT / source["output"]
+    hott = source["id"] == "homotopy-type-theory"
     meta = source["id"] == "metaprogramming"
     src = book / ("md" if meta else "src")
     summary = (src / "SUMMARY.md").read_text(encoding="utf-8")
@@ -58,8 +57,10 @@ def check(source, out):
         elif "v0.4." not in subprocess.check_output([mdbook, "--version"], text=True):
             raise RuntimeError("Install mdBook 0.4.48 for the upstream theme as described in README.md")
     elif hott:
-        # HoTT keeps its own converter, nested sections and Markdown backend.
-        subprocess.run([sys.executable, "-m", "converter", "--check"], cwd=repo, check=True)
+        # Compare the independent book checkout against its LaTeX source.
+        manuscript = (ROOT / source["converter"]).parent
+        subprocess.run([sys.executable, "-m", "converter", "--output", str(book), "--check"],
+                       cwd=manuscript, check=True)
     else:
         expected = set(chapters) | {src / "SUMMARY.md"}
         actual = set(src.rglob("*.md"))

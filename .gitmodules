@@ -34,3 +34,6 @@
 [submodule "books/theorem-proving-in-lean4-zh"]
 	path = books/theorem-proving-in-lean4-zh
 	url = git@github.com:quarto-books/theorem-proving-in-lean4-zh.git
+[submodule "books/homotopy-type-theory"]
+	path = books/homotopy-type-theory
+	url = git@github.com:mdbook-collection/homotopy-type-theory.git

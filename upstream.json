@@ -46,12 +46,11 @@
       "output": "books/lean4-metaprogramming-book"
     },
     {
-      "id": "homotopy-type-theory-source",
+      "id": "homotopy-type-theory",
       "repo": "git@github.com:mdbook-collection/homotopy-type-theory-source.git",
       "dir": "homotopy-type-theory-source",
-      "converter": null,
-      "output": "source/homotopy-type-theory-source",
-      "book_dir": "mdbook"
+      "converter": "source/homotopy-type-theory-source/converter",
+      "output": "books/homotopy-type-theory"
     },
     {
       "id": "mil",

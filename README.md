@@ -83,20 +83,26 @@ can download dependencies. Rerun it after updating the upstream Lean sources.
 
 ### Homotopy Type Theory
 
-The [HoTT submodule](source/homotopy-type-theory-source) contains the LaTeX sources,
-its own converter and a [sectioned mdBook](source/homotopy-type-theory-source/mdbook).
-It uses the Markdown backend. Run its own tests and manuscript checks with
-the following command.
+The [LaTeX manuscript and converter](source/homotopy-type-theory-source)
+and the [generated Markdown edition](books/homotopy-type-theory) are separate
+submodules. The book uses the Markdown backend with one file per section
+and a `README.md` for each chapter introduction. The converter writes
+`book.toml`, `labels.json` and `src/` directly into the book checkout.
+
+Run these commands from the collection root to regenerate and verify the
+book. Run only the second command to check existing files without editing them.
 
 ```sh
-(cd source/homotopy-type-theory-source && make check-mdbook)
+make -C source/homotopy-type-theory-source convert
+make -C source/homotopy-type-theory-source check-mdbook
 ```
 
 ## Source mapping
 
 [upstream.json](upstream.json) records the upstream repositories, local checkout
 names under `upstream/`, converter paths and destinations. The upstream checkouts
-are optional and ignored by Git.
+are optional and ignored by Git. HoTT uses the tracked source submodule
+under `source/` instead of an optional checkout.
 
 | Books | Source | Conversion |
 | --- | --- | --- |
@@ -105,7 +111,7 @@ are optional and ignored by Git.
 | The Lean Language Reference | Verso | [verso2mdbook](converters/verso2mdbook) |
 | Mathematics in Lean, English and Chinese | Sphinx | [sphinx2mdbook](converters/sphinx2mdbook) |
 | Metaprogramming in Lean 4 | Lean | Upstream mdBook with `lake run mdbuild` |
-| Homotopy Type Theory | LaTeX | Built-in converter and `mdbook/` project |
+| Homotopy Type Theory | LaTeX | [HoTT converter](source/homotopy-type-theory-source/converter) → [Markdown edition](books/homotopy-type-theory) |
 
 [pdf2mdbook](converters/pdf2mdbook)
 is a standalone tool for importing PDFs or extracted Markdown.
@@ -125,7 +131,9 @@ from the translated sources. Upstream toolchains and saved-state formats vary.
 
 ## Submodules
 
-Eight book submodules live in `books/`. The [HoTT source repository](https://github.com/mdbook-collection/homotopy-type-theory-source)
+All nine book submodules live in `books/`, including the
+[HoTT Markdown edition](https://github.com/mdbook-collection/homotopy-type-theory).
+The [HoTT source repository](https://github.com/mdbook-collection/homotopy-type-theory-source)
 lives in `source/homotopy-type-theory-source/`.
 The three converter submodules are [sphinx2mdbook](https://github.com/mdbook-collection/sphinx2mdbook),
 [verso2mdbook](https://github.com/mdbook-collection/verso2mdbook) and
