@@ -1,7 +1,13 @@
 # Local upstream reference repositories (managed via upstream.json)
 upstream/
 
+# Local mdBook versions required by upstream themes
+.tools/
+
 # OS / Editor
 .DS_Store
 *.swp
 *~
+
+# Python tools
+__pycache__/
