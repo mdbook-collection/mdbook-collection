@@ -75,7 +75,7 @@ with mdBook 0.5. Cargo can install the older version locally.
 
 ```sh
 cargo install --locked --root .tools/mdbook-0.4.48 --version 0.4.48 mdbook
-(cd books/lean4-metaprogramming-book && lake run mdbuild)
+(cd source/lean4-metaprogramming-book-source && lake run mdbuild)
 ```
 
 The checker runs `lake run mdbuild` if any chapter is missing. The first run
@@ -101,8 +101,8 @@ make -C source/homotopy-type-theory-source check-mdbook
 
 [upstream.json](upstream.json) records the upstream repositories, local checkout
 names under `upstream/`, converter paths and destinations. The upstream checkouts
-are optional and ignored by Git. HoTT uses the tracked source submodule
-under `source/` instead of an optional checkout.
+are optional and ignored by Git. The sources for HoTT and Metaprogramming in
+Lean 4 are tracked as submodules under `source/`.
 
 | Books | Source | Conversion |
 | --- | --- | --- |
@@ -110,7 +110,7 @@ under `source/` instead of an optional checkout.
 | Theorem Proving in Lean 4, English and Chinese | Verso | [verso2mdbook](converters/verso2mdbook) |
 | The Lean Language Reference | Verso | [verso2mdbook](converters/verso2mdbook) |
 | Mathematics in Lean, English and Chinese | Sphinx | [sphinx2mdbook](converters/sphinx2mdbook) |
-| Metaprogramming in Lean 4 | Lean | Upstream mdBook with `lake run mdbuild` |
+| Metaprogramming in Lean 4 | Lean | [Upstream mdBook](source/lean4-metaprogramming-book-source) with `lake run mdbuild` |
 | Homotopy Type Theory | LaTeX | [HoTT converter](source/homotopy-type-theory-source/converter) → [Markdown edition](books/homotopy-type-theory) |
 
 [pdf2mdbook](converters/pdf2mdbook)
@@ -131,10 +131,11 @@ from the translated sources. Upstream toolchains and saved-state formats vary.
 
 ## Submodules
 
-All nine book submodules live in `books/`, including the
+Eight book submodules live in `books/`, including the
 [HoTT Markdown edition](https://github.com/mdbook-collection/homotopy-type-theory).
-The [HoTT source repository](https://github.com/mdbook-collection/homotopy-type-theory-source)
-lives in `source/homotopy-type-theory-source/`.
+The `source/` directory contains the [HoTT sources](source/homotopy-type-theory-source)
+and the [Metaprogramming in Lean 4 sources](source/lean4-metaprogramming-book-source).
+
 The three converter submodules are [sphinx2mdbook](https://github.com/mdbook-collection/sphinx2mdbook),
 [verso2mdbook](https://github.com/mdbook-collection/verso2mdbook) and
 [pdf2mdbook](https://github.com/mdbook-collection/pdf2mdbook).

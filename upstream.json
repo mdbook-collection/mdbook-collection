@@ -41,9 +41,9 @@
     {
       "id": "metaprogramming",
       "repo": "https://github.com/leanprover-community/lean4-metaprogramming-book.git",
-      "dir": "lean4-metaprogramming-book",
+      "dir": "lean4-metaprogramming-book-source",
       "converter": null,
-      "output": "books/lean4-metaprogramming-book"
+      "output": "source/lean4-metaprogramming-book-source"
     },
     {
       "id": "homotopy-type-theory",
