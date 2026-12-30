@@ -37,3 +37,6 @@
 [submodule "books/homotopy-type-theory"]
 	path = books/homotopy-type-theory
 	url = git@github.com:mdbook-collection/homotopy-type-theory.git
+[submodule "books/metaprogramming-in-lean4"]
+	path = books/metaprogramming-in-lean4
+	url = git@github.com:mdbook-collection/metaprogramming-in-lean4.git

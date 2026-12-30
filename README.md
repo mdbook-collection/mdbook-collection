@@ -1,8 +1,7 @@
 # mdBook collection
 
-The collection contains nine books and three converters. Seven books follow
-the section layout below. Metaprogramming in Lean 4 and Homotopy Type Theory
-keep their upstream layouts.
+The collection contains nine books and three converters. Eight books follow
+the section layout below. Homotopy Type Theory keeps its own Markdown layout.
 
 ## Markdown layout
 
@@ -47,8 +46,7 @@ with `#` inside a code block does not start a new page.
 
 ## Check and preview
 
-Install mdBook 0.5 and Python 3.9 or newer. For the metaprogramming book,
-also install the tools described below. Run from the collection root.
+Install mdBook 0.5 and Python 3.9 or newer. Run from the collection root.
 
 ```sh
 git submodule sync --recursive
@@ -68,18 +66,27 @@ mdbook serve books/theorem-proving-in-lean4-zh --dest-dir "$(mktemp -d)"
 
 ### Metaprogramming in Lean 4
 
-The [upstream repository](https://github.com/leanprover-community/lean4-metaprogramming-book)
-tracks `md/SUMMARY.md` and generates the chapters from Lean. Install elan and
-use the same mdBook 0.4.48 release as upstream. Its theme is incompatible
-with mdBook 0.5. Cargo can install the older version locally.
+The [Markdown edition](books/metaprogramming-in-lean4) builds directly with
+mdBook 0.5. Its chapters, solutions and four diagrams are checked in.
+Lean and Lake are only needed to regenerate Markdown from the [upstream
+sources](source/lean4-metaprogramming-book-source).
+
+To refresh the book, use elan and Python 3.11 or newer from the collection
+root. The first command runs the upstream `mdgen` tool. The second splits
+the pages using the Markdown utilities from `sphinx2mdbook` and rewrites
+cross-references and image paths.
 
 ```sh
-cargo install --locked --root .tools/mdbook-0.4.48 --version 0.4.48 mdbook
 (cd source/lean4-metaprogramming-book-source && lake run mdbuild)
+python3 scripts/export_metaprogramming.py
+python3 scripts/check_books.py
 ```
 
-The checker runs `lake run mdbuild` if any chapter is missing. The first run
-can download dependencies. Rerun it after updating the upstream Lean sources.
+Use `--output PATH` with the export script to generate a separate copy.
+It reuses the PNGs in `books/metaprogramming-in-lean4/src/figures/`.
+When upstream changes an attachment, update the PNG and its mapping in
+the export script. The collection uses the default mdBook theme. The
+upstream theme's interactive Lean editor buttons are not included.
 
 ### Homotopy Type Theory
 
@@ -110,7 +117,7 @@ Lean 4 are tracked as submodules under `source/`.
 | Theorem Proving in Lean 4, English and Chinese | Verso | [verso2mdbook](converters/verso2mdbook) |
 | The Lean Language Reference | Verso | [verso2mdbook](converters/verso2mdbook) |
 | Mathematics in Lean, English and Chinese | Sphinx | [sphinx2mdbook](converters/sphinx2mdbook) |
-| Metaprogramming in Lean 4 | Lean | [Upstream mdBook](source/lean4-metaprogramming-book-source) with `lake run mdbuild` |
+| Metaprogramming in Lean 4 | Lean | `mdgen` and [section export](scripts/export_metaprogramming.py) → [Markdown edition](books/metaprogramming-in-lean4) |
 | Homotopy Type Theory | LaTeX | [HoTT converter](source/homotopy-type-theory-source/converter) → [Markdown edition](books/homotopy-type-theory) |
 
 [pdf2mdbook](converters/pdf2mdbook)
@@ -131,8 +138,9 @@ from the translated sources. Upstream toolchains and saved-state formats vary.
 
 ## Submodules
 
-Eight book submodules live in `books/`, including the
-[HoTT Markdown edition](https://github.com/mdbook-collection/homotopy-type-theory).
+Nine book submodules live in `books/`, including the Markdown editions of
+[Metaprogramming in Lean 4](https://github.com/mdbook-collection/metaprogramming-in-lean4)
+and [Homotopy Type Theory](https://github.com/mdbook-collection/homotopy-type-theory).
 The `source/` directory contains the [HoTT sources](source/homotopy-type-theory-source)
 and the [Metaprogramming in Lean 4 sources](source/lean4-metaprogramming-book-source).
 

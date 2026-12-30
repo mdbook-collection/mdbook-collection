@@ -40,23 +40,12 @@ class Chapter(HTMLParser):
 def check(source, out):
     book = ROOT / source["output"]
     hott = source["id"] == "homotopy-type-theory"
-    meta = source["id"] == "metaprogramming"
-    src = book / ("md" if meta else "src")
+    src = book / "src"
     summary = (src / "SUMMARY.md").read_text(encoding="utf-8")
     chapters = [src / name for name in re.findall(r"\]\(([^)]+\.md)\)", summary)]
     if not chapters:
         raise ValueError(f"Empty summary in {book}")
-    mdbook = "mdbook"
-    if meta:
-        # Upstream tracks the summary but generates the chapters from Lean.
-        if any(not chapter.is_file() for chapter in chapters):
-            subprocess.run(["lake", "run", "mdbuild"], cwd=book, check=True)
-        local = ROOT / ".tools/mdbook-0.4.48/bin/mdbook"
-        if local.is_file():
-            mdbook = str(local)
-        elif "v0.4." not in subprocess.check_output([mdbook, "--version"], text=True):
-            raise RuntimeError("Install mdBook 0.4.48 for the upstream theme as described in README.md")
-    elif hott:
+    if hott:
         # Compare the independent book checkout against its LaTeX source.
         manuscript = (ROOT / source["converter"]).parent
         subprocess.run([sys.executable, "-m", "converter", "--output", str(book), "--check"],
@@ -89,7 +78,7 @@ def check(source, out):
     for chapter in chapters:
         if not chapter.is_file():
             raise FileNotFoundError(chapter)
-    subprocess.run([mdbook, "build", str(book), "--dest-dir", str(out)], check=True)
+    subprocess.run(["mdbook", "build", str(book), "--dest-dir", str(out)], check=True)
     if hott:
         for chapter in chapters:
             path = out / chapter.relative_to(src)
@@ -119,7 +108,7 @@ def main():
     sources = json.loads((ROOT / "upstream.json").read_text(encoding="utf-8"))["sources"]
     total = 0
     for source in sources:
-        if source["converter"] and not (ROOT / source["converter"]).is_dir():
+        if source["converter"] and not (ROOT / source["converter"]).exists():
             raise FileNotFoundError(source["converter"])
         with tempfile.TemporaryDirectory(prefix="mdbook-check-") as tmp:
             total += check(source, Path(tmp).resolve())
