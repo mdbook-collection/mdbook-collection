@@ -120,8 +120,8 @@ Lean 4 are tracked as submodules under `source/`.
 | Metaprogramming in Lean 4 | Lean | `mdgen` and [section export](scripts/export_metaprogramming.py) → [Markdown edition](books/metaprogramming-in-lean4) |
 | Homotopy Type Theory | LaTeX | [HoTT converter](source/homotopy-type-theory-source/converter) → [Markdown edition](books/homotopy-type-theory) |
 
-[pdf2mdbook](converters/pdf2mdbook)
-is a standalone tool for importing PDFs or extracted Markdown.
+[pdf2mdbook](converters/pdf2mdbook) imports PDFs using Marker and splits
+pages using its heading metadata. It also accepts existing Markdown files.
 
 For a refresh, generate into a separate directory and compare it with the
 checked-in book before replacing content. Keep the book's attribution, license
